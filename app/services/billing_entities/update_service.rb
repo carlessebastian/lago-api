@@ -94,7 +94,8 @@ module BillingEntities
     attr_reader :billing_entity, :params
 
     def assign_premium_attributes
-      return unless License.premium?
+      # Premium feature check disabled: allow unlimited timezone and email settings updates
+      # return unless License.premium?
 
       billing_entity.timezone = params[:timezone] if params.key?(:timezone)
       billing_entity.email_settings = params[:email_settings] if params.key?(:email_settings)
