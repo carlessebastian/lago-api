@@ -17,6 +17,7 @@ module V1
         pay_in_advance: model.pay_in_advance,
         bill_charges_monthly: model.bill_charges_monthly,
         bill_fixed_charges_monthly: model.bill_fixed_charges_monthly,
+        scope_farmacloud: model.scope_farmacloud,
         customers_count: 0,
         active_subscriptions_count: 0,
         draft_invoices_count: 0,

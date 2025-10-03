@@ -20,6 +20,7 @@ module Types
       field :name, String, null: false
       field :parent, Types::Plans::Object, null: true
       field :pay_in_advance, Boolean, null: false
+      field :scope_farmacloud, String, null: false
       field :trial_period, Float
       field :usage_thresholds, [Types::UsageThresholds::Object]
 

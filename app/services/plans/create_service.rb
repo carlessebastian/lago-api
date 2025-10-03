@@ -25,7 +25,8 @@ module Plans
         amount_currency: args[:amount_currency],
         trial_period: args[:trial_period],
         bill_charges_monthly: bill_charges_monthly(args),
-        bill_fixed_charges_monthly: bill_fixed_charges_monthly(args)
+        bill_fixed_charges_monthly: bill_fixed_charges_monthly(args),
+        scope_farmacloud: args[:scope_farmacloud]
       )
 
       chargeables_validation_result = Plans::ChargeablesValidationService.call(

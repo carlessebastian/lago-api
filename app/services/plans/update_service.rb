@@ -23,9 +23,10 @@ module Plans
       plan.invoice_display_name = params[:invoice_display_name] if params.key?(:invoice_display_name)
       plan.description = params[:description] if params.key?(:description)
       plan.amount_cents = params[:amount_cents] if params.key?(:amount_cents)
+      plan.scope_farmacloud = params[:scope_farmacloud] if params.key?(:scope_farmacloud)
 
       # NOTE: If plan is attached to subscriptions the editable attributes are:
-      #       name, invoice_display_name, description, amount_cents
+      #       name, invoice_display_name, description, amount_cents, scope_farmacloud
       unless plan.attached_to_subscriptions?
         plan.code = params[:code] if params.key?(:code)
         plan.interval = params[:interval].to_sym if params.key?(:interval)

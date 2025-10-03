@@ -18,6 +18,7 @@ module Types
       argument :invoice_display_name, String, required: false
       argument :name, String, required: true
       argument :pay_in_advance, Boolean, required: true
+      argument :scope_farmacloud, String, required: true
       argument :tax_codes, [String], required: false
       argument :trial_period, Float, required: false
 

@@ -46,7 +46,7 @@ class Plan < ApplicationRecord
 
   monetize :amount_cents
 
-  validates :name, :code, presence: true
+  validates :name, :code, :scope_farmacloud, presence: true
   validates :amount_currency, inclusion: {in: currency_list}
   validates :pay_in_advance, inclusion: {in: [true, false]}
   validate :validate_code_unique
