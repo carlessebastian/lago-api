@@ -15,7 +15,8 @@ module Entitlement
     )
 
     def call
-      return result.forbidden_failure! unless License.premium?
+      # Premium feature check disabled: allow unlimited features deletion
+      # return result.forbidden_failure! unless License.premium?
       return result.not_found_failure!(resource: "feature") unless feature
 
       plans = feature.plans.to_a

@@ -24,7 +24,8 @@ module Mutations
 
         plan = result.plan
 
-        if entitlements.present? && License.premium?
+        # Premium feature check disabled: allow unlimited entitlements creation
+        if entitlements.present?
           result = ::Entitlement::PlanEntitlementsUpdateService.call(
             organization: plan.organization,
             plan:,

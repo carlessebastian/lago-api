@@ -16,7 +16,8 @@ module Entitlement
     )
 
     def call
-      return result.forbidden_failure! unless License.premium?
+      # Premium feature check disabled: allow unlimited features creation
+      # return result.forbidden_failure! unless License.premium?
       return result.not_found_failure!(resource: "organization") unless organization
 
       if Utils::Entitlement.privilege_code_is_duplicated?(params[:privileges])

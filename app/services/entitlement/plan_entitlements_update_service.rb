@@ -20,7 +20,8 @@ module Entitlement
     )
 
     def call
-      return result.forbidden_failure! unless License.premium?
+      # Premium feature check disabled: allow unlimited plan entitlements updates
+      # return result.forbidden_failure! unless License.premium?
       return result.not_found_failure!(resource: "plan") unless plan
 
       ActiveRecord::Base.transaction do

@@ -44,9 +44,8 @@ module Plans
           taxes_result.raise_if_error!
         end
 
-        if args[:usage_thresholds].present? &&
-            License.premium? &&
-            plan.organization.progressive_billing_enabled?
+        # Premium feature check disabled: allow unlimited usage thresholds creation
+        if args[:usage_thresholds].present?
           args[:usage_thresholds].each do |threshold_args|
             create_usage_threshold(plan, threshold_args)
           end
@@ -69,7 +68,8 @@ module Plans
           end
         end
 
-        if args[:minimum_commitment].present? && License.premium?
+        # Premium feature check disabled: allow unlimited minimum commitment creation
+        if args[:minimum_commitment].present?
           minimum_commitment = args[:minimum_commitment]
           new_commitment = create_commitment(plan, minimum_commitment, :minimum_commitment)
           if minimum_commitment[:tax_codes].present?

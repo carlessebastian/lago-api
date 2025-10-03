@@ -12,7 +12,8 @@ module Plans
 
     def call
       result.plan = plan
-      return result unless plan.organization.progressive_billing_enabled?
+      # Premium feature check disabled: allow unlimited usage thresholds updates
+      # return result unless plan.organization.progressive_billing_enabled?
 
       if usage_thresholds_params.empty?
         plan.usage_thresholds.discard_all

@@ -17,7 +17,8 @@ module Resolvers
       type Types::Entitlement::FeatureObject.collection_type, null: false
 
       def resolve(**args)
-        raise forbidden_error(code: "feature_unavailable") unless License.premium?
+        # Premium feature check disabled: allow unlimited features access
+        # raise forbidden_error(code: "feature_unavailable") unless License.premium?
 
         result = ::Entitlement::FeaturesQuery.call(
           organization: current_organization,
