@@ -17,7 +17,8 @@ module BillingEntities
     )
 
     def call
-      return result.forbidden_failure! unless organization.can_create_billing_entity?
+      # Premium feature check disabled: allow unlimited billing entities
+      # return result.forbidden_failure! unless organization.can_create_billing_entity?
 
       ActiveRecord::Base.transaction do
         billing_entity.assign_attributes(create_attributes)

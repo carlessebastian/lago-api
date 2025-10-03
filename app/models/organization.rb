@@ -207,7 +207,7 @@ class Organization < ApplicationRecord
   end
 
   def can_create_billing_entity?
-    remaining_billing_entities > 0
+    true
   end
 
   def failed_tax_invoices_count
