@@ -16,7 +16,8 @@ module Resolvers
       type Types::Entitlement::SubscriptionEntitlementObject, null: false
 
       def resolve(subscription_id:, feature_code:)
-        raise forbidden_error(code: "feature_unavailable") unless License.premium?
+        # Premium feature check disabled: allow unlimited subscription entitlement access
+        # raise forbidden_error(code: "feature_unavailable") unless License.premium?
 
         subscription = current_organization.subscriptions.find(subscription_id)
 
