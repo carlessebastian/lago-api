@@ -120,8 +120,8 @@ module CreditNotes
       # NOTE: created from subscription termination
       return true if automatic
 
-      # NOTE: credit note is a premium feature
-      License.premium?
+      # NOTE: credit note is a premium feature - UNLOCKED
+      true
     end
 
     def valid_type_or_status?
